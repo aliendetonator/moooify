@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mőőőify</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      textarea {
+        width: 80%;
+        height: 100px;
+        margin: 10px 0;
+        padding: 10px;
+        font-size: 16px;
+      }
+
+      button {
+        padding: 40px 40px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 1em;
+        background-color: #4caf50;
+        color: #fff;
+        font-weight: bold;
+      }
+
+      #slider-bg {
+        width: 100px;
+        height: 1.5em;
+        background-color: #ccc;
+        border-radius: 15px;
+        position: relative;
+        margin: 10px 0;
+        display: flex;
+        align-items: center;
+      }
+
+      #slider {
+        width: 50px;
+        height: 2em;
+        background-color: #4caf50;
+        border-radius: 15px;
+        border: 0.1em solid #777;
+        position: absolute;
+        left: 0;
+        right: auto;
+
+        transition: left 0.2s ease-out;
+      }
+
+      #slider[aria-checked="true"] {
+        left: 50px;
+        z-index: 1;
+      }
+
+      #controls {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+      }
+
+      #slider-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-right: 20px;
+      }
+      #slider-container p {
+        margin: 0;
+        font-size: 2em;
+      }
+    </style>
+  </head>
+  <body>
+    <textarea id="input" placeholder="Input text..."></textarea>
+    <div id="controls">
+      <div id="slider-container">
+        <p>Ő / O</p>
+        <div id="slider-bg">
+          <a id="slider"></a>
+        </div>
+      </div>
+      <button id="moooify">MŐŐŐIFY!!!!!!!</button>
+    </div>
+    <textarea id="output" placeholder="Mőőőőő mőőő..." readonly></textarea>
+
+    <script>
+      const slider = document.getElementById("slider");
+      const sliderBg = document.getElementById("slider-bg");
+      const moooifyButton = document.getElementById("moooify");
+      const inputTextarea = document.getElementById("input");
+      const outputTextarea = document.getElementById("output");
+
+      const changeChecked = (isChecked) => {
+        if (isChecked) {
+          document.title = "Moooify";
+          moooifyButton.textContent = "MOOOIFY!!!!!!!";
+        } else {
+          document.title = "Mőőőify";
+          moooifyButton.textContent = "MŐŐŐIFY!!!!!!!";
+        }
+
+        slider.setAttribute("aria-checked", isChecked);
+      };
+
+      slider.addEventListener("click", (event) => {
+        event.stopPropagation();
+        console.log("Slider clicked");
+        let isChecked = slider.getAttribute("aria-checked") === "true";
+        changeChecked(!isChecked);
+      });
+
+      sliderBg.addEventListener("click", () => {
+        console.log("Slider background clicked");
+        let isChecked = slider.getAttribute("aria-checked") === "true";
+        changeChecked(!isChecked);
+      });
+
+      const moooify = (text, isChecked) => {
+        console.log("Moooifying text:", text, "with isChecked:", isChecked);
+        if (isChecked) {
+          text = text.replace(/\w/g, "o");
+          text = text.replace(/ [o]/g, " m");
+
+          if (text[0] === "o") {
+            text = "m" + text.slice(1);
+          }
+
+          return text;
+        }
+
+        text = text.replace(/\w/g, "ő");
+        text = text.replace(/ [ő]/g, " m");
+
+        if (text[0] === "ő") {
+          text = "m" + text.slice(1);
+        }
+
+        return text;
+      };
+
+      moooifyButton.addEventListener("click", () => {
+        const inputText = inputTextarea.value;
+        const isChecked = slider.getAttribute("aria-checked") === "true";
+        const outputText = moooify(inputText, isChecked);
+        outputTextarea.value = outputText;
+      });
+    </script>
+  </body>
+</html>
