@@ -128,7 +128,7 @@
       const moooify = (text, isChecked) => {
         console.log("Moooifying text:", text, "with isChecked:", isChecked);
         if (isChecked) {
-          text = text.replace(/[\wáéíóöőÁÉÍÓÖŐ]/g, "o");
+          text = text.replace(/\p{L}/gu, "o");
           text = text.replace(/ [o]/g, " m");
 
           if (text[0] === "o") {
@@ -138,7 +138,7 @@
           return text;
         }
 
-        text = text.replace(/[\wáéíóöőÁÉÍÓÖŐ]/g, "ő");
+        text = text.replace(/\p{L}/gu, "ő");
         text = text.replace(/ [ő]/g, " m");
 
         if (text[0] === "ő") {
