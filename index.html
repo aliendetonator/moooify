@@ -90,6 +90,7 @@
       <button id="moooify">MŐŐŐIFY!!!!!!!</button>
     </div>
     <textarea id="output" placeholder="Mőőőőő mőőő..." readonly></textarea>
+    <button id="copy">Copy to clipboard</button>
 
     <script>
       const slider = document.getElementById("slider");
@@ -97,6 +98,7 @@
       const moooifyButton = document.getElementById("moooify");
       const inputTextarea = document.getElementById("input");
       const outputTextarea = document.getElementById("output");
+      const copyButton = document.getElementById("copy");
 
       const changeChecked = (isChecked) => {
         if (isChecked) {
@@ -126,7 +128,7 @@
       const moooify = (text, isChecked) => {
         console.log("Moooifying text:", text, "with isChecked:", isChecked);
         if (isChecked) {
-          text = text.replace(/\w/g, "o");
+          text = text.replace(/[\wáéíóöőÁÉÍÓÖŐ]/g, "o");
           text = text.replace(/ [o]/g, " m");
 
           if (text[0] === "o") {
@@ -136,7 +138,7 @@
           return text;
         }
 
-        text = text.replace(/\w/g, "ő");
+        text = text.replace(/[\wáéíóöőÁÉÍÓÖŐ]/g, "ő");
         text = text.replace(/ [ő]/g, " m");
 
         if (text[0] === "ő") {
@@ -151,6 +153,11 @@
         const isChecked = slider.getAttribute("aria-checked") === "true";
         const outputText = moooify(inputText, isChecked);
         outputTextarea.value = outputText;
+      });
+
+      copyButton.addEventListener("click", () => {
+        outputTextarea.select();
+        document.execCommand("copy");
       });
     </script>
   </body>
